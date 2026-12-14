@@ -10,6 +10,12 @@ words of a–z separated by whitespace) and writes `/output/<id>.out` with one
 `<word> <count>` line per word, ordered by count descending and then by word
 ascending in byte order. Standard library only, no dependencies.
 
+Short words are packed exactly into base-27 integers and counted in a small
+open-addressing table, so an occurrence allocates nothing; long-word texts
+switch to a byte-level hash table whose hits are confirmed by comparing the
+word's bytes, so collisions never merge different words. The top ten are
+selected without decoding every distinct word.
+
 ## Run it
 
 ```sh
